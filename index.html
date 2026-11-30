@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <title>SellPilot AI — генератор объявлений</title>
+  <meta name="description" content="Создавайте понятные объявления о продаже товаров быстрее.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SellPilot <b>AI</b></span></a>
+    <a class="top-link" href="#how">Как работает</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> ПОМОЩНИК ДЛЯ ПРОДАВЦОВ</div>
+      <h1>Объявление о продаже.<br><em>Готово за минуту.</em></h1>
+      <p class="lead">Заполните данные о товаре — получите заголовок, описание и список характеристик для публикации на площадке.</p>
+      <div class="trust-row"><span>✓ Без регистрации</span><span>✓ Можно скопировать</span><span>✓ Удобно с телефона</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Генератор объявления">
+      <div class="form-panel">
+        <div class="section-head"><div><span class="step">01</span><h2>Расскажите о товаре</h2></div><span class="small-muted">Все поля, кроме названия, необязательны</span></div>
+        <form id="adForm">
+          <label for="category">Категория</label>
+          <select id="category">
+            <option>Электроника</option><option>Автомобили и запчасти</option><option>Одежда и обувь</option>
+            <option>Дом и техника</option><option>Спорт и отдых</option><option>Другое</option>
+          </select>
+
+          <label for="product">Что продаёте? <span class="required">*</span></label>
+          <input id="product" required maxlength="100" placeholder="Например, Samsung Galaxy S24 256 ГБ">
+
+          <div class="two-col">
+            <div><label for="condition">Состояние</label>
+              <select id="condition"><option>Б/у, хорошее</option><option>Новое</option><option>Б/у, отличное</option><option>Есть недостатки</option><option>На запчасти</option></select>
+            </div>
+            <div><label for="price">Цена, ₽</label><input id="price" inputmode="numeric" placeholder="45000" maxlength="12"></div>
+          </div>
+
+          <label for="details">Характеристики и особенности</label>
+          <textarea id="details" rows="4" maxlength="700" placeholder="Комплект, цвет, размер, срок использования, дефекты, доставка..."></textarea>
+          <p class="hint">Указывайте только достоверные сведения. Не добавляйте характеристики, в которых не уверены.</p>
+          <button class="primary" type="submit"><span>✦</span> Составить объявление</button>
+        </form>
+      </div>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="section-head"><div><span class="step">02</span><h2>Ваше объявление</h2></div><span class="status" id="status">Ожидает данных</span></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✎</div>
+          <h3>Здесь появится результат</h3>
+          <p>Заполните форму слева и нажмите «Составить объявление».</p>
+        </div>
+        <div id="output" class="output hidden">
+          <div class="output-block"><div class="output-label">ЗАГОЛОВОК</div><h3 id="outTitle"></h3></div>
+          <div class="output-block"><div class="output-label">ОПИСАНИЕ</div><p id="outDescription"></p></div>
+          <div class="output-block"><div class="output-label">ХАРАКТЕРИСТИКИ</div><ul id="outFeatures"></ul></div>
+          <button type="button" class="secondary" id="copyBtn">Скопировать объявление</button>
+          <p class="copy-note" id="copyNote" aria-live="polite"></p>
+        </div>
+        <div class="disclaimer">Первая версия использует шаблонную сборку текста, а не подключённую ИИ-модель. Проверяйте факты и правила выбранной площадки перед публикацией.</div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div><span class="step">03</span><h2>Как это работает</h2></div>
+      <div class="how-grid">
+        <article><span>1</span><h3>Введите данные</h3><p>Название, состояние, цену и реальные особенности товара.</p></article>
+        <article><span>2</span><h3>Получите текст</h3><p>Сервис соберёт заголовок, описание и характеристики.</p></article>
+        <article><span>3</span><h3>Проверьте и разместите</h3><p>Отредактируйте результат и самостоятельно опубликуйте объявление.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="brand"><span class="brand-mark">S</span><span>SellPilot <b>AI</b></span></span><span>Демо-версия · 2026</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
